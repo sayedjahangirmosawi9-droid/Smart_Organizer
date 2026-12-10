@@ -3,7 +3,6 @@ from pathlib import Path
 
 target_folder = Path(".")
 
-# تعریف دسته‌بندی‌ها با دیکشنری و لیست
 CATEGORIES = {
     "Images": [".jpg", ".jpeg", ".png", ".webp", ".svg"],
     "Documents": [".pdf", ".txt", ".docx", ".xlsx", ".csv"],
@@ -13,7 +12,6 @@ CATEGORIES = {
     "Audio": [".mp3", ".wav", ".flac"],
 }
 
-# لیستی برای ثبت گزارش هر فایل جابه‌جا شده
 moved_logs = []
 
 for item in target_folder.iterdir():
@@ -22,11 +20,9 @@ for item in target_folder.iterdir():
 
     ext = item.suffix.lower()
 
-    # نادیده گرفتن فایل‌های پایتون و خود فایل گزارش
-    if ext == ".py" or item.name == "report.txt":
+    if ext == ".py" or item.name in ["report.txt", ".gitignore", "README.md"]:
         continue
 
-    # پیدا کردن پوشه مناسب از داخل دیکشنری
     folder_name = "Others"
     for category, extensions in CATEGORIES.items():
         if ext in extensions:
@@ -36,13 +32,15 @@ for item in target_folder.iterdir():
     dest_folder = target_folder / folder_name
     dest_folder.mkdir(exist_ok=True)
 
+    size_bytes = item.stat().st_size
+    size_mb = round(size_bytes / 1048576, 2)
+
     shutil.move(str(item), str(dest_folder / item.name))
 
-    log_entry = f"{item.name} -> {folder_name}/"
+    log_entry = f"{item.name} -> {folder_name}/ ({size_mb} MB)"
     moved_logs.append(log_entry)
     print(f"Moved: {log_entry}")
 
-# ذخیره گزارش نهایی در فایل report.txt (اگر فایلی جابه‌جا شده باشد)
 if len(moved_logs) > 0:
     report_path = target_folder / "report.txt"
     with open(report_path, "w", encoding="utf-8") as file:
@@ -53,4 +51,3 @@ if len(moved_logs) > 0:
     print("\nReport saved to report.txt!")
 else:
     print("No new files to organize.")
-    
