@@ -8,3 +8,11 @@ Others/
 report.txt
 test.py
 .env
+ready_to_upload/
+LOGO LAB 289/
+*.mp4
+*.mp3
+*.svg
+*.jpg
+*.json
+summary.csv
